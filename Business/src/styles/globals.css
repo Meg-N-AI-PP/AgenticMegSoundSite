@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — plan section 13. Semantic variables switch on
+ * <html data-theme="light|dark">, which an inline script sets before
+ * first paint (see src/lib/theme-script.ts).
+ */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --elevated: #ffffff;
+  --text: #111318;
+  --text-2: #4b5563;
+  --muted: #626d7a;
+  --border: #d9dee5;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --btn: #1d4ed8;
+  --btn-hover: #1e40af;
+  --btn-text: #ffffff;
+  --mai: #6d42c6;
+  --mai-soft: #f1ecfb;
+  --mai-text: #ffffff;
+  --focus: #2563eb;
+  --accent-soft: #eef3fd;
+  --danger: #b42318;
+  --success: #067647;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.12);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --surface: #12151a;
+  --elevated: #1a1e25;
+  --text: #f2f4f7;
+  --text-2: #b2bac6;
+  --muted: #9ba5b3;
+  --border: #303741;
+  --accent: #93b9ff;
+  --accent-hover: #b5cfff;
+  --btn: #93b9ff;
+  --btn-hover: #b5cfff;
+  --btn-text: #0b172b;
+  --mai: #c2adff;
+  --mai-soft: #211a33;
+  --mai-text: #160d2b;
+  --focus: #93b9ff;
+  --accent-soft: #141d2e;
+  --danger: #ff9c94;
+  --success: #6ce9a6;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-btn-fg: var(--btn-text);
+  --color-mai: var(--mai);
+  --color-mai-soft: var(--mai-soft);
+  --color-mai-fg: var(--mai-text);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
+/* Brief colour transition on explicit theme change only (class added by toggle). */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ecosystem hero animation */
+@keyframes eco-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes eco-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.eco-line {
+  stroke-dasharray: 4 8;
+  animation: eco-dash 2.4s linear infinite;
+}
+.eco-node-pulse {
+  animation: eco-pulse 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-line,
+  .eco-node-pulse {
+    animation: none;
+  }
+}
