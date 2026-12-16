@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { services } from '@/content/services'
 import { mainNav } from '@/config/navigation'
 import { site } from '@/config/site'
@@ -266,6 +267,28 @@ function MobileDrawer({ open, onClose }: { open: boolean; onClose: () => void })
 
   if (!open) return null
 
+  // Portal to <body>: the header's backdrop-filter would otherwise become the
+  // containing block for this fixed overlay and clip it to the header height.
+  return createPortal(<DrawerPanel panelRef={panelRef} onKeyDown={onKeyDown} onClose={onClose} servicesOpen={servicesOpen} setServicesOpen={setServicesOpen} expanded={expanded} setExpanded={setExpanded} />, document.body)
+}
+
+function DrawerPanel({
+  panelRef,
+  onKeyDown,
+  onClose,
+  servicesOpen,
+  setServicesOpen,
+  expanded,
+  setExpanded,
+}: {
+  panelRef: React.RefObject<HTMLDivElement | null>
+  onKeyDown: (e: KeyboardEvent) => void
+  onClose: () => void
+  servicesOpen: boolean
+  setServicesOpen: React.Dispatch<React.SetStateAction<boolean>>
+  expanded: string | null
+  setExpanded: React.Dispatch<React.SetStateAction<string | null>>
+}) {
   const rowClass = 'flex min-h-12 w-full items-center justify-between border-b border-line text-base font-semibold text-fg'
 
   return (

@@ -25,7 +25,7 @@ export default function ContactPage() {
         crumbs={[{ name: 'Home', path: '/' }, { name: 'Let’s Talk', path: '/contact' }]}
       />
       <Container className="grid gap-10 py-14 lg:grid-cols-[1.6fr_1fr]">
-        <Card className="p-6 sm:p-10">
+        <Card className="p-6 sm:p-10 lg:self-start">
           <Suspense fallback={<p className="text-fg-2">Loading form…</p>}>
             <InquiryForm />
           </Suspense>

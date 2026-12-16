@@ -37,7 +37,7 @@ export function ExternalLink({
         title="Link not configured yet (preview)"
       >
         {children}
-        <span className="ml-1.5 rounded border border-dashed border-current px-1 text-[0.65rem] font-medium uppercase tracking-wide">
+        <span className="ml-1.5 inline-block w-fit rounded border border-dashed border-current px-1 text-[0.65rem] font-medium uppercase tracking-wide">
           Soon
         </span>
       </span>

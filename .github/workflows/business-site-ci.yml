@@ -1,0 +1,38 @@
+name: Business site CI
+
+# Builds and tests the consulting site in Business/. It does not deploy;
+# hosting is an open decision (see Business/README.md).
+on:
+  push:
+    paths: ['Business/**', '.github/workflows/business-site-ci.yml']
+  pull_request:
+    paths: ['Business/**', '.github/workflows/business-site-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: business-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Business
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Business/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high

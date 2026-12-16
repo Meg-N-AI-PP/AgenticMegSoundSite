@@ -99,7 +99,7 @@ export function InquiryForm() {
 
   if (status.kind === 'success') {
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className="rounded-2xl border border-line bg-elevated p-8 outline-none">
+      <div ref={resultRef} tabIndex={-1} role="status" className="outline-none">
         <span className="grid size-12 place-items-center rounded-full bg-accent-soft text-success">
           <Icon name="check" className="size-6" />
         </span>
